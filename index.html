@@ -307,6 +307,37 @@
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
+      z-index: 2;
+    }
+    .stock-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+    .stock-out-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+    .btn-disabled {
+      background: #e2e8f0 !important;
+      color: #64748b !important;
+      border: 1px solid #cbd5e1 !important;
+      cursor: not-allowed !important;
     }
     .p-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
     .p-cat { font-size: 11px; color: var(--muted); font-weight: 600; }
@@ -402,8 +433,25 @@
     .var-chip.active { background: #fff7ed; border-color: var(--accent); color: var(--accent-dark); }
     .pd-specs { padding-left: 18px; font-size: 13px; color: var(--text); margin: 12px 0; }
     .pd-specs li { margin-bottom: 4px; }
+    .pd-desc-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
 
     /* Form & Checkout */
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) { .form-row-2 { grid-template-columns: 1fr; } }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
     .form-group input, .form-group select, .form-group textarea {
@@ -494,7 +542,6 @@
 
       <div class="nav-actions">
         <button class="icon-btn" onclick="openTrackModal()">📦 ট্র্যাক অর্ডার</button>
-        <button class="icon-btn" id="accountBtn" onclick="openAccountModal()">👤 লগইন</button>
         <button class="icon-btn" onclick="openCartModal()">🛒 কার্ট <span class="cart-count" id="cartCount">0</span></button>
       </div>
     </div>
@@ -568,17 +615,57 @@
 
       <form id="checkoutForm" onsubmit="submitOrder(event)">
         <div class="form-group">
-          <label>আপনার নাম *</label>
-          <input type="text" id="custName" required placeholder="সম্পূর্ণ নাম লিখুন" />
+          <label>নাম *</label>
+          <input type="text" id="custName" required placeholder="আপনার সম্পূর্ণ নাম লিখুন" />
         </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>ফোন *</label>
+            <input type="tel" id="custPhone" required placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label>ফোন ২ (অপশনাল)</label>
+            <input type="tel" id="custPhone2" placeholder="বিকল্প নম্বর (যদি থাকে)" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>বিভাগ *</label>
+            <select id="custDivision" required>
+              <option value="">বিভাগ নির্বাচন করুন</option>
+              <option value="ঢাকা">ঢাকা</option>
+              <option value="চট্টগ্রাম">চট্টগ্রাম</option>
+              <option value="রাজশাহী">রাজশাহী</option>
+              <option value="খুলনা">খুলনা</option>
+              <option value="বরিশাল">বরিশাল</option>
+              <option value="সিলেট">সিলেট</option>
+              <option value="রংপুর">রংপুর</option>
+              <option value="ময়মনসিংহ">ময়মনসিংহ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>জেলা *</label>
+            <input type="text" id="custDistrict" required placeholder="জেলার নাম লিখুন" />
+          </div>
+        </div>
+
         <div class="form-group">
-          <label>মোবাইল নম্বর *</label>
-          <input type="tel" id="custPhone" required placeholder="01XXXXXXXXX" />
+          <label>থানা/উপজেলা *</label>
+          <input type="text" id="custUpazila" required placeholder="থানা বা উপজেলার নাম লিখুন" />
         </div>
+
         <div class="form-group">
-          <label>সম্পূর্ণ ঠিকানা *</label>
-          <textarea id="custAddress" rows="2" required placeholder="বাসা/গ্রাম, থানা, জেলা লিখুন"></textarea>
+          <label>পূর্ণ ঠিকানা *</label>
+          <textarea id="custAddress" rows="2" required placeholder="বাসা নং, রোড, গ্রাম/এলাকার বিস্তারিত ঠিকানা লিখুন"></textarea>
         </div>
+
+        <div class="form-group">
+          <label>বিশেষ কোনো নোট (অপশনাল)</label>
+          <textarea id="custNote" rows="2" placeholder="ডেলিভারি বা প্রোডাক্ট সম্পর্কে কোনো নির্দেশনা থাকলে লিখুন"></textarea>
+        </div>
+
         <div class="form-group">
           <label>ডেলিভারি এরিয়া নির্বাচন করুন *</label>
           <select id="deliveryArea" onchange="updateCheckoutSummary()">
@@ -616,47 +703,18 @@
     </div>
   </div>
 
-  <!-- Account (Customer & Moderator Login) Modal -->
-  <div class="modal-backdrop" id="accountModal">
-    <div class="modal-box" style="max-width: 440px;">
-      <button class="modal-close" onclick="closeModal('accountModal')">✕</button>
-      <h3 style="margin-bottom:6px;">👤 অ্যাকাউন্ট লগইন / সেটআপ</h3>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">কাস্টমার বা মডারেটর হিসেবে তথ্য সেভ রাখুন—অর্ডার করার সময় অটোমেটিক পূরণ হয়ে যাবে।</p>
-      <form onsubmit="saveUserProfile(event)">
-        <div class="form-group">
-          <label>অ্যাকাউন্টের ধরন</label>
-          <select id="userRole">
-            <option value="Customer">Customer (কাস্টমার)</option>
-            <option value="Moderator">Moderator (মডারেটর)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>নাম *</label>
-          <input type="text" id="profName" required placeholder="আপনার বা মডারেটরের নাম" />
-        </div>
-        <div class="form-group">
-          <label>মোবাইল নম্বর *</label>
-          <input type="tel" id="profPhone" required placeholder="01XXXXXXXXX" />
-        </div>
-        <div class="form-group">
-          <label>ডিফল্ট ঠিকানা (কাস্টমারের জন্য)</label>
-          <input type="text" id="profAddress" placeholder="ঠিকানা লিখুন" />
-        </div>
-        <button type="submit" class="btn-order" style="width:100%; padding:11px;">সেভ ও লগইন করুন</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Order Tracking Modal -->
+  <!-- Order Tracking / Policy Modal -->
   <div class="modal-backdrop" id="trackModal">
     <div class="modal-box" style="max-width: 460px;">
       <button class="modal-close" onclick="closeModal('trackModal')">✕</button>
-      <h3 style="margin-bottom:10px;">📦 অর্ডার ট্র্যাকিং</h3>
-      <div class="form-group">
-        <label>অর্ডার নম্বর দিন (যেমন: MG-1024)</label>
-        <input type="text" id="trackInput" placeholder="অর্ডার নম্বর লিখুন..." />
+      <h3 id="trackModalTitle" style="margin-bottom:10px;">📦 অর্ডার ট্র্যাকিং</h3>
+      <div id="trackSearchBox">
+        <div class="form-group">
+          <label>অর্ডার নম্বর দিন (যেমন: MG-1024)</label>
+          <input type="text" id="trackInput" placeholder="অর্ডার নম্বর লিখুন..." />
+        </div>
+        <button class="btn-order" style="width:100%; padding:10px;" onclick="trackOrder()">স্ট্যাটাস দেখুন</button>
       </div>
-      <button class="btn-order" style="width:100%; padding:10px;" onclick="trackOrder()">স্ট্যাটাস দেখুন</button>
       <div id="trackResult" style="margin-top:14px; font-size:13px;"></div>
     </div>
   </div>
@@ -674,7 +732,7 @@
         <ul>
           <li onclick="alert('Martify Gadgets BD — সেরা মানের গ্যাজেট সারা বাংলাদেশে পৌঁছে দিতে প্রতিশ্রুতিবদ্ধ।')">About Us</li>
           <li onclick="alert('আপনার নাম, ফোন ও ঠিকানা কেবল অর্ডার ডেলিভারির কাজে ব্যবহৃত হয়।')">Privacy Policy</li>
-          <li onclick="alert('ডেলিভারি ম্যানের সামনে প্রোডাক্ট চেক করুন এবং রিটার্নের জন্য আনবক্সিং ভিডিও সংরক্ষণ করুন।')">Return & Refund Policy</li>
+          <li onclick="openReturnPolicy()">Return & Refund Policy</li>
           <li onclick="openTrackModal()">Order Tracking</li>
         </ul>
       </div>
@@ -698,9 +756,9 @@
   <script>
     // আপনার WhatsApp নম্বর (88 সহ) ও Google Sheet CSV লিংক
     const STORE_WHATSAPP = "8801717711346";
-    const SHEET_CSV_URL = ""; // Google Sheet-এর Published CSV লিংক থাকলে এখানে বসান
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRTJW6Y0BxhIxnhYJTnZis78h2OVJZA4uXq228afy6tOz9v36kOQtuo6U2Hrurpc_AtgOP4syLjQEJt/pub?output=csv";
 
-    // স্যাম্পল প্রোডাক্ট ডেটা (SHEET_CSV_URL খালি থাকলে এগুলো দেখাবে)
+    // স্যাম্পল প্রোডাক্ট ডেটা (Google Sheet লোড হওয়ার আগ পর্যন্ত বা ব্যাকআপ হিসেবে থাকবে)
     let products = [
       {
         id: 1,
@@ -708,48 +766,14 @@
         category: "Smart Lighting",
         price: 690,
         oldPrice: 950,
+        stock: 15,
         images: [
           "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
           "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=80"
         ],
         variants: ["Warm White", "Ice Blue", "RGB Multi-Color"],
-        specs: ["মোবাইল অ্যাপ ও রিমোট কন্ট্রোল সাপোর্ট", "মিউজিক সিঙ্ক মোড ও ১৬ মিলিয়ন কালার", "বক্সে থাকছে: ৫ মিটার লাইট, অ্যাডাপ্টার ও রিমোট", "৭ দিনের রিপ্লেসমেন্ট ওয়ারেন্টি"]
-      },
-      {
-        id: 2,
-        name: "Silicone Protective AirPods Pro Case Cover",
-        category: "Accessories",
-        price: 290,
-        oldPrice: 450,
-        images: [
-          "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=600&q=80"
-        ],
-        variants: ["Batman Black", "Cute Rabbit", "Classic Matte"],
-        specs: ["শকপ্রুফ প্রিমিয়াম সফট সিলিকন", "সাথে থাকছে মেটাল হুক ক্যারাভিনার", "AirPods Pro 1st & 2nd Gen কম্প্যাটিবল"]
-      },
-      {
-        id: 3,
-        name: "TWS Wireless Gaming Earbuds Low Latency",
-        category: "Gadgets",
-        price: 850,
-        oldPrice: 1200,
-        images: [
-          "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80"
-        ],
-        variants: ["Black", "White"],
-        specs: ["Bluetooth 5.3 সুপার ফাস্ট কানেকশন", "এক চার্জে ৫ ঘণ্টা ব্যাকআপ ও ডিজিটাল ডিসপ্লে", "বক্সে থাকছে: চার্জিং কেস, Type-C কেবল ও এক্সট্রা ইয়ারটিপ"]
-      },
-      {
-        id: 4,
-        name: "Desk Setup Combo: RGB Light + Phone Stand",
-        category: "Offer/Combo",
-        price: 890,
-        oldPrice: 1300,
-        images: [
-          "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=600&q=80"
-        ],
-        variants: ["Standard Combo", "Pro Gaming Combo"],
-        specs: ["স্পেশাল কম্বো অফারে ৳৪১০ সাশ্রয়", "অ্যাডজাস্টেবল মেটাল ফোন/ট্যাব স্ট্যান্ড", "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি"]
+        specs: ["মোবাইল অ্যাপ ও রিমোট কন্ট্রোল সাপোর্ট", "মিউজিক সিঙ্ক মোড ও ১৬ মিলিয়ন কালার", "বক্সে থাকছে: ৫ মিটার লাইট, অ্যাডাপ্টার ও রিমোট", "৭ দিনের রিপ্লেসমেন্ট ওয়ারেন্টি"],
+        description: "আপনার বেডরুম, গেমিং ডেস্ক বা স্টুডিওর পরিবেশকে আরও আকর্ষণীয় করতে প্রিমিয়াম কোয়ালিটির ৫ মিটার RGB স্মার্ট নিয়ন স্ট্রিপ লাইট।"
       }
     ];
 
@@ -763,7 +787,6 @@
     let currentSlide = 0;
     let cart = JSON.parse(localStorage.getItem("mg_cart") || "[]");
     let orders = JSON.parse(localStorage.getItem("mg_orders") || "[]");
-    let userProfile = JSON.parse(localStorage.getItem("mg_user") || "null");
 
     function setSlide(idx) {
       currentSlide = idx;
@@ -784,18 +807,52 @@
       renderProducts();
     }
 
-    function parseCSVLine(line) {
-      const out = [];
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
       let cur = "";
-      let quoted = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') quoted = !quoted;
-        else if (ch === "," && !quoted) { out.push(cur.trim()); cur = ""; }
-        else cur += ch;
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') {
+          cur += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          row.push(cur.trim());
+          cur = "";
+        } else if ((ch === "\r" || ch === "\n") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cur.trim());
+          if (row.some(cell => cell !== "")) rows.push(row);
+          row = [];
+          cur = "";
+        } else {
+          cur += ch;
+        }
       }
-      out.push(cur.trim());
-      return out;
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur.trim());
+        if (row.some(cell => cell !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    function parseStockInfo(rawStock) {
+      if (rawStock === undefined || rawStock === null || String(rawStock).trim() === "") {
+        return { isOut: false, qty: null };
+      }
+      const str = String(rawStock).trim().toLowerCase();
+      if (str === "0" || str === "out" || str === "false" || str.includes("শেষ")) {
+        return { isOut: true, qty: 0 };
+      }
+      const num = Number(str);
+      if (!Number.isNaN(num)) {
+        return { isOut: num <= 0, qty: num };
+      }
+      return { isOut: false, qty: null };
     }
 
     async function loadProductsFromSheet() {
@@ -804,25 +861,28 @@
         const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
         const res = await fetch(`${SHEET_CSV_URL}${sep}t=${Date.now()}`);
         const text = await res.text();
-        const rows = text.split(/\r?\n/).filter(Boolean);
+        const rows = parseCSV(text);
         if (rows.length > 1) {
-          const headers = parseCSVLine(rows[0]).map(h => h.replace(/^"|"$/g, ""));
-          const parsed = rows.slice(1).map((row, idx) => {
-            const cols = parseCSVLine(row).map(c => c.replace(/^"|"$/g, ""));
+          const headers = rows[0].map(h => h.trim());
+          const parsed = rows.slice(1).map((cols, idx) => {
             const obj = {};
             headers.forEach((h, i) => { obj[h] = cols[i] || ""; });
             const price = Number(obj.price) || 0;
             const oldPrice = obj.oldPrice ? Number(obj.oldPrice) : price;
             const imgUrl = obj.image || products[0].images[0];
+            const stockRaw = obj.stock !== undefined && obj.stock !== "" ? obj.stock : 10;
+            const descText = obj.description || obj.specs || "";
             return {
               id: Number(obj.id) || (idx + 1),
               name: obj.name,
               category: obj.category || "Gadgets",
               price,
               oldPrice,
+              stock: stockRaw,
               images: [imgUrl],
               variants: obj.variants ? obj.variants.split(",").map(s => s.trim()).filter(Boolean) : ["Standard"],
-              specs: obj.specs ? obj.specs.split(",").map(s => s.trim()).filter(Boolean) : ["সারা বাংলাদেশে ক্যাশ অন ডেলিভারি"]
+              specs: obj.description && obj.specs ? obj.specs.split(",").map(s => s.trim()).filter(Boolean) : ["সারা বাংলাদেশে ক্যাশ অন ডেলিভারি"],
+              description: descText
             };
           }).filter(p => p.name && p.price > 0);
           if (parsed.length) {
@@ -838,7 +898,7 @@
     function renderProducts() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
       const filtered = products.filter(p => {
-        const matchCat = currentCategory === "All" || p.category === currentCategory;
+        const matchCat = currentCategory === "All" || p.category.toLowerCase() === currentCategory.toLowerCase();
         const matchQuery = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
         return matchCat && matchQuery;
       });
@@ -849,11 +909,20 @@
         const hasDiscount = p.oldPrice && p.oldPrice > p.price;
         const off = hasDiscount ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
         const defaultVar = (p.variants && p.variants[0]) ? p.variants[0].replace(/'/g, "\\'") : "Standard";
+        const stockInfo = parseStockInfo(p.stock);
+        let stockBadgeHtml = "";
+        if (stockInfo.isOut) {
+          stockBadgeHtml = `<span class="stock-out-badge">স্টক শেষ</span>`;
+        } else if (stockInfo.qty !== null) {
+          stockBadgeHtml = `<span class="stock-badge">স্টকে: ${stockInfo.qty} পিস</span>`;
+        }
+
         return `
           <div class="p-card">
             <div class="p-img-wrap" onclick="openProductDetail(${p.id})">
               ${hasDiscount ? `<span class="discount-tag">-${off}%</span>` : ""}
-              <img src="${p.images[0]}" alt="${p.name}" loading="lazy" />
+              ${stockBadgeHtml}
+              <img src="${p.images[0]}" alt="${p.name}" loading="lazy" style="${stockInfo.isOut ? 'opacity:0.75;' : ''}" />
             </div>
             <div class="p-body">
               <span class="p-cat">${p.category}</span>
@@ -863,8 +932,11 @@
                 ${hasDiscount ? `<span class="old">৳${p.oldPrice}</span>` : ""}
               </div>
               <div class="p-btns">
-                <button class="btn-cart" onclick="addToCart(${p.id}, '${defaultVar}')">+ Cart</button>
-                <button class="btn-order" onclick="orderNow(${p.id}, '${defaultVar}')">Order Now</button>
+                ${stockInfo.isOut
+                  ? `<button class="btn-cart btn-disabled" disabled style="grid-column: 1 / -1;">স্টক শেষ</button>`
+                  : `<button class="btn-cart" onclick="addToCart(${p.id}, '${defaultVar}')">+ Cart</button>
+                     <button class="btn-order" onclick="orderNow(${p.id}, '${defaultVar}')">Order Now</button>`
+                }
               </div>
             </div>
           </div>
@@ -878,6 +950,10 @@
       const variants = p.variants && p.variants.length ? p.variants : ["Standard"];
       const hasDiscount = p.oldPrice && p.oldPrice > p.price;
       const related = products.filter(item => item.id !== id).slice(0, 3);
+      const stockInfo = parseStockInfo(p.stock);
+      const stockStatusText = stockInfo.isOut
+        ? '• <strong style="color:#dc2626;">স্টক শেষ</strong>'
+        : (stockInfo.qty !== null ? `• <strong style="color:#16a34a;">স্টকে আছে: ${stockInfo.qty} পিস</strong>` : '');
 
       const html = `
         <div class="pd-grid">
@@ -889,7 +965,7 @@
             <small style="color:var(--muted); font-size:11px;">* ছবি জুম করতে ছবির ওপর ট্যাপ করুন</small>
           </div>
           <div>
-            <span class="p-cat">${p.category}</span>
+            <span class="p-cat">${p.category} ${stockStatusText}</span>
             <h2 style="font-size:20px; margin:4px 0 8px;">${p.name}</h2>
             <div class="p-price" style="margin-bottom:12px;">
               <span class="new" style="font-size:22px;">৳${p.price}</span>
@@ -903,14 +979,24 @@
             <input type="hidden" id="selectedVariantInput" value="${variants[0]}" />
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
-              <button class="btn-cart" style="padding:11px; font-size:14px;" onclick="addToCart(${p.id}, document.getElementById('selectedVariantInput').value)">🛒 Add to Cart</button>
-              <button class="btn-order" style="padding:11px; font-size:14px;" onclick="orderNow(${p.id}, document.getElementById('selectedVariantInput').value)">⚡ অর্ডার করুন</button>
+              ${stockInfo.isOut
+                ? `<button class="btn-cart btn-disabled" disabled style="grid-column: 1 / -1; padding:11px; font-size:14px;">স্টক শেষ</button>`
+                : `<button class="btn-cart" style="padding:11px; font-size:14px;" onclick="addToCart(${p.id}, document.getElementById('selectedVariantInput').value)">🛒 Add to Cart</button>
+                   <button class="btn-order" style="padding:11px; font-size:14px;" onclick="orderNow(${p.id}, document.getElementById('selectedVariantInput').value)">⚡ অর্ডার করুন</button>`
+              }
             </div>
 
-            <strong style="font-size:14px;">মূল ফিচার ও বিবরণ:</strong>
+            <strong style="font-size:14px;">মূল ফিচার:</strong>
             <ul class="pd-specs">
               ${(p.specs || []).map(s => `<li>${s}</li>`).join("")}
             </ul>
+
+            ${p.description ? `
+              <div class="pd-desc-box">
+                <strong style="display:block; margin-bottom:4px;">📋 প্রোডাক্টের বিস্তারিত বিবরণ:</strong>
+                ${p.description}
+              </div>
+            ` : ""}
           </div>
         </div>
         ${related.length ? `
@@ -939,7 +1025,7 @@
 
     function addToCart(id, variant) {
       const p = products.find(item => item.id === id);
-      if (!p) return;
+      if (!p || parseStockInfo(p.stock).isOut) return;
       const existing = cart.find(c => c.id === id && c.variant === variant);
       if (existing) existing.qty += 1;
       else cart.push({ id: p.id, name: p.name, price: p.price, variant, qty: 1 });
@@ -948,9 +1034,9 @@
     }
 
     function orderNow(id, variant) {
-      closeModal("productModal");
       const p = products.find(item => item.id === id);
-      if (!p) return;
+      if (!p || parseStockInfo(p.stock).isOut) return;
+      closeModal("productModal");
       const existing = cart.find(c => c.id === id && c.variant === variant);
       if (!existing) cart.push({ id: p.id, name: p.name, price: p.price, variant, qty: 1 });
       saveCart();
@@ -979,11 +1065,6 @@
         `).join("") + `<div style="margin-bottom:14px;"></div>`;
       }
 
-      if (userProfile) {
-        if (!document.getElementById("custName").value) document.getElementById("custName").value = userProfile.name || "";
-        if (!document.getElementById("custPhone").value) document.getElementById("custPhone").value = userProfile.phone || "";
-        if (!document.getElementById("custAddress").value) document.getElementById("custAddress").value = userProfile.address || "";
-      }
       updateCheckoutSummary();
       openModal("cartModal");
     }
@@ -1009,52 +1090,55 @@
       const orderId = "MG-" + Math.floor(1000 + Math.random() * 9000);
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
+      const phone2 = document.getElementById("custPhone2").value.trim();
+      const division = document.getElementById("custDivision").value;
+      const district = document.getElementById("custDistrict").value.trim();
+      const upazila = document.getElementById("custUpazila").value.trim();
       const address = document.getElementById("custAddress").value.trim();
+      const note = document.getElementById("custNote").value.trim();
       const delCharge = Number(document.getElementById("deliveryArea").value);
       const subTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const grandTotal = subTotal + delCharge;
-      const placedBy = userProfile ? `${userProfile.role}: ${userProfile.name}` : "Direct Customer";
 
+      const fullLocation = `${address}, থানা/উপজেলা: ${upazila}, জেলা: ${district}, বিভাগ: ${division}`;
       const itemsText = cart.map(i => `• ${i.name} (${i.variant}) x${i.qty} = ৳${i.price * i.qty}`).join("\n");
-      const newOrder = { orderId, name, phone, address, itemsText, grandTotal, placedBy, status: "Pending Confirmation" };
+      const newOrder = { orderId, name, phone, phone2, division, district, upazila, address, note, itemsText, grandTotal, status: "Pending Confirmation" };
       orders.unshift(newOrder);
       localStorage.setItem("mg_orders", JSON.stringify(orders));
 
-      const waMsg = `নতুন অর্ডার (${orderId})\nনাম: ${name}\nফোন: ${phone}\nঠিকানা: ${address}\nঅর্ডার করেছেন: ${placedBy}\n\nপ্রোডাক্ট:\n${itemsText}\n\nডেলিভারি চার্জ: ৳${delCharge}\nসর্বমোট বিল: ৳${grandTotal} (COD)`;
+      const waMsg = [
+        `নতুন অর্ডার (${orderId})`,
+        `নাম: ${name}`,
+        `ফোন: ${phone}`,
+        phone2 ? `ফোন ২: ${phone2}` : null,
+        `বিভাগ: ${division}`,
+        `জেলা: ${district}`,
+        `থানা/উপজেলা: ${upazila}`,
+        `পূর্ণ ঠিকানা: ${address}`,
+        note ? `বিশেষ নোট: ${note}` : null,
+        ``,
+        `প্রোডাক্ট:`,
+        itemsText,
+        ``,
+        `ডেলিভারি চার্জ: ৳${delCharge}`,
+        `সর্বমোট বিল: ৳${grandTotal} (COD)`
+      ].filter(line => line !== null).join("\n");
+
       document.getElementById("waOrderSendBtn").href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
 
       document.getElementById("confOrderId").innerText = orderId;
       document.getElementById("confSummary").innerHTML = `
-        <strong>নাম:</strong> ${name} (${phone})<br>
-        <strong>ঠিকানা:</strong> ${address}<br>
-        <strong>সর্বমোট বিল:</strong> ৳${grandTotal} (ক্যাশ অন ডেলিভারি)<br>
-        <strong>অর্ডার সোর্স:</strong> ${placedBy}
+        <strong>নাম:</strong> ${name}<br>
+        <strong>ফোন:</strong> ${phone}${phone2 ? ` / ${phone2}` : ""}<br>
+        <strong>ঠিকানা:</strong> ${fullLocation}<br>
+        ${note ? `<strong>বিশেষ নোট:</strong> ${note}<br>` : ""}
+        <strong>সর্বমোট বিল:</strong> ৳${grandTotal} (ক্যাশ অন ডেলিভারি)
       `;
 
       cart = [];
       saveCart();
       closeModal("cartModal");
       openModal("confirmModal");
-    }
-
-    function saveUserProfile(e) {
-      e.preventDefault();
-      userProfile = {
-        role: document.getElementById("userRole").value,
-        name: document.getElementById("profName").value.trim(),
-        phone: document.getElementById("profPhone").value.trim(),
-        address: document.getElementById("profAddress").value.trim()
-      };
-      localStorage.setItem("mg_user", JSON.stringify(userProfile));
-      updateAccountBtn();
-      closeModal("accountModal");
-      alert(`${userProfile.role} হিসেবে লগইন সফল হয়েছে!`);
-    }
-
-    function updateAccountBtn() {
-      if (userProfile) {
-        document.getElementById("accountBtn").innerText = `👤 ${userProfile.name} (${userProfile.role === 'Moderator' ? 'Mod' : 'User'})`;
-      }
     }
 
     function trackOrder() {
@@ -1068,24 +1152,47 @@
       }
     }
 
+    function openReturnPolicy() {
+      document.getElementById("trackModalTitle").innerText = "🔄 Return & Exchange Policy";
+      document.getElementById("trackSearchBox").style.display = "none";
+      document.getElementById("trackResult").innerHTML = `
+        <div class="summary-box" style="margin-top:0; line-height:1.65;">
+          <p><strong>🔄<br>এক্সচেঞ্জ পলিসি</strong><br>
+          1️⃣ প্রোডাক্ট হাতে পাওয়ার সময় অবশ্যই Unboxing Video করতে হবে।<br>
+          2️⃣ যদি কোনো সমস্যা থাকে, তাহলে সেই Unboxing Video সহ আমাদের জানাতে হবে।<br>
+          3️⃣ ভিডিও ছাড়া কোনো ধরনের ক্লেইম গ্রহণযোগ্য হবে না।<br>
+          4️⃣ সমস্যার প্রমাণ নিশ্চিত হওয়ার পর, সর্বোচ্চ ৭ দিনের মধ্যে এক্সচেঞ্জ করা হবে।</p>
+          <br>
+          <p><strong>🔄<br>এক্সচেঞ্জ প্রসেস</strong><br>
+          ✅ আমরা ডেলিভারি ম্যানের মাধ্যমে নতুন প্রোডাক্ট পাঠিয়ে দেব।<br>
+          ✅ কাস্টোমারকে নষ্ট/সমস্যাযুক্ত প্রোডাক্টটি ভালোভাবে প্যাকেজিং করে ডেলিভারি ম্যানের কাছে দিতে হবে।<br>
+          ✅ পণ্যে কোনো সমস্যা হলে সেটি এক্সচেঞ্জ করার ক্ষেত্রে এক্সচেঞ্জ ফি ও ডেলিভারি চার্জের সম্পূর্ণ দায়িত্ব Martify Gadgets BD বহন করবে।</p>
+          <br>
+          <p><strong>⚠️<br>নোটিশ</strong><br>
+          C Grade প্রোডাক্টের ক্ষেত্রে কোনো এক্সচেঞ্জ, রিটার্ন বা অভিযোগ গ্রহণযোগ্য হবে না।</p>
+          <br>
+          <p>📍আমাদের শর্তাবলী মেনে ক্রয় করার জন্য অনুরোধ করা হলো।<br>
+          আমরা সবসময় চেষ্টা করি আপনাদেরকে ঝামেলামুক্ত সেরা সার্ভিস দিতে। ❤️</p>
+          <br>
+          <p>🤝 আপনাদের সহযোগিতার জন্য ধন্যবাদ।</p>
+        </div>
+      `;
+      openModal("trackModal");
+    }
+
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    function openAccountModal() {
-      if (userProfile) {
-        document.getElementById("userRole").value = userProfile.role;
-        document.getElementById("profName").value = userProfile.name;
-        document.getElementById("profPhone").value = userProfile.phone;
-        document.getElementById("profAddress").value = userProfile.address || "";
-      }
-      openModal("accountModal");
+    function openTrackModal() {
+      document.getElementById("trackModalTitle").innerText = "📦 অর্ডার ট্র্যাকিং";
+      document.getElementById("trackSearchBox").style.display = "block";
+      document.getElementById("trackResult").innerHTML = "";
+      openModal("trackModal");
     }
-    function openTrackModal() { openModal("trackModal"); }
 
     // ইনিশিয়ালাইজ
     saveCart();
-    updateAccountBtn();
     renderProducts();
     loadProductsFromSheet();
   </script>
 </body>
-          </html>
+  </html>
